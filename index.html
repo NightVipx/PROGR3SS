@@ -84,6 +84,9 @@ nav button.on{color:var(--ink)}nav button.on span{filter:none;opacity:1}
 .ch ul{padding:0 16px 16px 16px;list-style:none;display:flex;flex-direction:column;gap:10px}
 .ch li{padding-left:16px;position:relative;font-size:15px}
 .ch li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.btn{display:block;width:100%;margin-top:12px;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:13px;font:700 16px system-ui}
+.btn.ghost{background:var(--card2);color:var(--ink)}
+#push-out{width:100%;height:90px;margin-top:10px;background:var(--card2);color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:8px;font:11px ui-monospace,monospace}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:12px;color:var(--muted)}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
 </style>
@@ -119,6 +122,14 @@ nav button.on{color:var(--ink)}nav button.on span{filter:none;opacity:1}
   <div class="stmt" id="stmts"></div>
   <h2>Chapitres</h2>
   <div id="chapters"></div>
+  <h2>Notif du matin</h2>
+  <div class="card" id="push-card">
+    <p style="font-size:15px">Chaque matin, un passage de la bible sur ton écran de verrouillage.</p>
+    <button class="btn" id="push-btn">🔔 Activer la notif du matin</button>
+    <p class="sub" id="push-msg"></p>
+    <textarea id="push-out" readonly style="display:none"></textarea>
+    <button class="btn ghost" id="push-copy" style="display:none">Copier le code</button>
+  </div>
 </section>
 
 <nav>
@@ -245,8 +256,35 @@ async function load(){
   try{plan=await get("data/planning.json");ls.set("plan",plan)}catch(e){plan=ls.get("plan",plan)}
   try{bible=await get("data/bible.json");ls.set("bible",bible)}catch(e){bible=ls.get("bible",bible)}
   header();renderBible();renderWeek();renderStats();
-  if(location.hash==="#bible")show("s-bible");
+  openHash();
 }
+function openHash(){
+  const h=location.hash;
+  if(h==="#bible"||h.startsWith("#ch-")){show("s-bible");
+    const el=h.startsWith("#ch-")&&document.getElementById(h.slice(1));
+    if(el){el.open=true;setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),100)}}
+}
+window.addEventListener("hashchange",openHash);
+
+// --- morning push subscription ---
+const VAPID="BBqBs3mGnaUp7D440oiugYsZbUnwqBVX66JFW1jBrzApsX0GKLPluCz08ptPl-QjeHXasT6BZOIszjuEOdX3mTg";
+const b64=s=>{const p="=".repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from([...r].map(c=>c.charCodeAt(0)))};
+document.getElementById("push-btn").onclick=async()=>{
+  const msg=document.getElementById("push-msg");
+  const standalone=matchMedia("(display-mode: standalone)").matches||navigator.standalone;
+  if(!standalone){msg.textContent="Ouvre d'abord l'app depuis ton écran d'accueil (Partager → Sur l'écran d'accueil), puis reviens ici.";return}
+  if(!("PushManager" in window)){msg.textContent="Les notifs ne sont pas dispo ici (iOS 16.4 minimum).";return}
+  try{
+    const perm=await Notification.requestPermission();
+    if(perm!=="granted"){msg.textContent="Notifs refusées. Réglages → Notifications → Max pour les activer.";return}
+    const reg=await navigator.serviceWorker.ready;
+    const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(VAPID)});
+    const out=document.getElementById("push-out");out.value=JSON.stringify(sub);out.style.display="block";
+    document.getElementById("push-copy").style.display="block";
+    msg.textContent="✅ Activé ! Copie ce code et envoie-le à Claude pour brancher la notif.";
+  }catch(e){msg.textContent="Erreur : "+e.message}
+};
+document.getElementById("push-copy").onclick=async()=>{const o=document.getElementById("push-out");try{await navigator.clipboard.writeText(o.value)}catch(e){o.select();document.execCommand("copy")}document.getElementById("push-copy").textContent="Copié ✓"};
 load();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)load()});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");

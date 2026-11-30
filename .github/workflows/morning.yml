@@ -1,0 +1,16 @@
+name: Morning Bible notification
+on:
+  schedule:
+    - cron: "40 6 * * *"   # UTC → ~7:40–8:00 in Madrid (winter). GitHub may delay a few minutes.
+  workflow_dispatch: {}     # "Run workflow" button for testing
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install web-push@3
+      - run: node scripts/morning.mjs
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
