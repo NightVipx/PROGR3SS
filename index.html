@@ -87,6 +87,25 @@ nav button.on{color:var(--ink)}nav button.on span{filter:none;opacity:1}
 .btn{display:block;width:100%;margin-top:12px;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:13px;font:700 16px system-ui}
 .btn.ghost{background:var(--card2);color:var(--ink)}
 #push-out{width:100%;height:90px;margin-top:10px;background:var(--card2);color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:8px;font:11px ui-monospace,monospace}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin:16px 0 14px}
+.seg button{flex:1;background:none;border:0;color:var(--muted);font:600 14px system-ui;padding:8px 0;border-radius:9px}
+.seg button.on{background:var(--card2);color:var(--ink)}
+.pane{display:none}.pane.on{display:block;animation:fade .2s}
+.k-sm{font-size:12px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
+.write{width:100%;min-height:160px;margin-top:10px;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:16px/1.5 -apple-system,system-ui;resize:vertical}
+.write.short{min-height:80px}
+.title-in{width:100%;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;font:600 16px system-ui}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.entry{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.entry .eh{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted);font-weight:600}
+.entry .eb{margin-top:6px;white-space:pre-wrap;font-size:15px}
+.entry .tt{font-weight:700;font-size:16px}
+.entry.clip .eb{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.mini{background:none;border:0;color:var(--muted);font:600 12px system-ui;padding:2px 4px}
+.mini.go{color:var(--accent)}
+.item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:15px;transition:all .5s}
+.item span{flex:1}.item.out{border-left:3px solid var(--muted)}.item.in{border-left:3px solid var(--sport)}
+.item.bye{opacity:0;transform:translateX(60px) scale(.9)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:12px;color:var(--muted)}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
 </style>
@@ -132,8 +151,53 @@ nav button.on{color:var(--ink)}nav button.on span{filter:none;opacity:1}
   </div>
 </section>
 
+<section class="screen" id="s-head">
+  <h1>Tête</h1>
+  <div class="sub">🔒 Tout ce qui est ici reste sur ce téléphone. Jamais en ligne.</div>
+  <div class="seg" id="seg">
+    <button class="on" data-p="p-journal">Journal</button>
+    <button data-p="p-stoic">Stoic sparring</button>
+    <button data-p="p-lab">Lab</button>
+  </div>
+
+  <div class="pane on" id="p-journal">
+    <div class="card">
+      <div class="k-sm" id="j-date"></div>
+      <textarea class="write" id="j-text" placeholder="Vide ta tête. Personne ne lira ça."></textarea>
+      <button class="btn" id="j-save">Enregistrer</button>
+    </div>
+    <h2>Entrées</h2>
+    <div id="j-list"></div>
+  </div>
+
+  <div class="pane" id="p-stoic">
+    <div class="card">
+      <p style="font-size:15px">Écris ce qui te pèse, puis classe-le. Ce qui est <b>hors de ton contrôle</b>, tu le ressens, puis tu le lâches.</p>
+      <textarea class="write short" id="s-text" placeholder="Ce qui me prend de la place dans la tête…"></textarea>
+      <div class="two"><button class="btn ghost" data-side="out">Hors contrôle</button><button class="btn" data-side="in">Dans mon contrôle</button></div>
+    </div>
+    <h2>Hors de mon contrôle</h2><div id="s-out"></div>
+    <h2>Dans mon contrôle → j'agis</h2><div id="s-in"></div>
+    <div class="sub" id="s-gone" style="margin-top:14px"></div>
+  </div>
+
+  <div class="pane" id="p-lab">
+    <div class="card">
+      <input class="title-in" id="l-title" placeholder="Nom de la théorie / idée">
+      <textarea class="write" id="l-text" placeholder="L'idée, le raisonnement, les failles, les questions ouvertes…"></textarea>
+      <button class="btn" id="l-save">Ajouter au Lab</button>
+    </div>
+    <h2>Théories</h2>
+    <div id="l-list"></div>
+  </div>
+
+  <button class="btn ghost" id="backup" style="margin-top:26px">💾 Sauvegarder ma Tête (fichier)</button>
+  <label class="btn ghost" style="text-align:center">📂 Restaurer une sauvegarde<input type="file" id="restore" accept="application/json" hidden></label>
+</section>
+
 <nav>
   <button class="on" data-go="s-plan"><span>📅</span>Planning</button>
+  <button data-go="s-head"><span>🧠</span>Tête</button>
   <button data-go="s-bible"><span>📖</span>Bible</button>
 </nav>
 
@@ -265,6 +329,45 @@ function openHash(){
     if(el){el.open=true;setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),100)}}
 }
 window.addEventListener("hashchange",openHash);
+
+// --- Tête (local only) ---
+const H={journal:ls.get("h-journal",[]),stoic:ls.get("h-stoic",{in:[],out:[],gone:0}),lab:ls.get("h-lab",[])};
+const saveH=()=>{ls.set("h-journal",H.journal);ls.set("h-stoic",H.stoic);ls.set("h-lab",H.lab)};
+const fmtDT=t=>{const d=new Date(t);return `${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} · ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+document.querySelectorAll("#seg button").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll("#seg button").forEach(x=>x.classList.toggle("on",x===b));
+  document.querySelectorAll(".pane").forEach(p=>p.classList.toggle("on",p.id===b.dataset.p))});
+
+function renderHead(){
+  const d=new Date();document.getElementById("j-date").textContent=`${DAYS_L[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]}`;
+  document.getElementById("j-list").innerHTML=H.journal.length?H.journal.map((e,i)=>`<div class="entry clip" data-i="${i}"><div class="eh"><span>${fmtDT(e.t)}</span><button class="mini" data-del-j="${i}">Supprimer</button></div><div class="eb">${esc(e.x)}</div></div>`).join(""):'<div class="empty">Aucune entrée pour l\'instant.</div>';
+  document.querySelectorAll("#j-list .entry").forEach(el=>el.onclick=ev=>{if(ev.target.dataset.delJ!==undefined)return;el.classList.toggle("clip")});
+  document.querySelectorAll("[data-del-j]").forEach(b=>b.onclick=()=>{if(confirm("Supprimer cette entrée ?")){H.journal.splice(+b.dataset.delJ,1);saveH();renderHead()}});
+  const S=H.stoic;
+  document.getElementById("s-out").innerHTML=S.out.length?S.out.map((x,i)=>`<div class="item out"><span>${esc(x)}</span><button class="mini go" data-let="${i}">Lâcher 🍃</button></div>`).join(""):'<div class="empty">Rien. Esprit léger.</div>';
+  document.getElementById("s-in").innerHTML=S.in.length?S.in.map((x,i)=>`<div class="item in"><span>${esc(x)}</span><button class="mini go" data-did="${i}">Fait ✓</button></div>`).join(""):'<div class="empty">Rien à traiter.</div>';
+  document.getElementById("s-gone").textContent=S.gone?`🍃 ${S.gone} chose${S.gone>1?"s":""} lâchée${S.gone>1?"s":""} jusqu'ici.`:"";
+  document.querySelectorAll("[data-let],[data-did]").forEach(b=>b.onclick=()=>{
+    const it=b.closest(".item");it.classList.add("bye");
+    setTimeout(()=>{if(b.dataset.let!==undefined){S.out.splice(+b.dataset.let,1);S.gone++}else S.in.splice(+b.dataset.did,1);saveH();renderHead()},450)});
+  document.getElementById("l-list").innerHTML=H.lab.length?H.lab.map((e,i)=>`<div class="entry clip"><div class="eh"><span class="tt" style="color:var(--ink)">${esc(e.n)}</span><span><button class="mini" data-edit-l="${i}">Modifier</button><button class="mini" data-del-l="${i}">✕</button></span></div><div class="eh" style="margin-top:2px"><span>maj ${fmtDT(e.t)}</span></div><div class="eb">${esc(e.x)}</div></div>`).join(""):'<div class="empty">Ton labo est vide. Pose ta première théorie.</div>';
+  document.querySelectorAll("#l-list .entry").forEach(el=>el.onclick=ev=>{if(ev.target.tagName==="BUTTON")return;el.classList.toggle("clip")});
+  document.querySelectorAll("[data-del-l]").forEach(b=>b.onclick=()=>{if(confirm("Supprimer cette théorie ?")){H.lab.splice(+b.dataset.delL,1);saveH();renderHead()}});
+  document.querySelectorAll("[data-edit-l]").forEach(b=>b.onclick=()=>{const e=H.lab[+b.dataset.editL];document.getElementById("l-title").value=e.n;document.getElementById("l-text").value=e.x;editLab=+b.dataset.editL;document.getElementById("l-save").textContent="Mettre à jour";window.scrollTo({top:0,behavior:"smooth"})});
+}
+let editLab=null;
+document.getElementById("j-save").onclick=()=>{const t=document.getElementById("j-text");if(!t.value.trim())return;H.journal.unshift({t:Date.now(),x:t.value.trim()});t.value="";saveH();renderHead()};
+document.querySelectorAll("[data-side]").forEach(b=>b.onclick=()=>{const t=document.getElementById("s-text");if(!t.value.trim())return;H.stoic[b.dataset.side].unshift(t.value.trim());t.value="";saveH();renderHead()});
+document.getElementById("l-save").onclick=()=>{const n=document.getElementById("l-title"),x=document.getElementById("l-text");if(!n.value.trim()&&!x.value.trim())return;
+  const e={n:n.value.trim()||"Sans titre",x:x.value.trim(),t:Date.now()};
+  if(editLab!==null){H.lab.splice(editLab,1);editLab=null;document.getElementById("l-save").textContent="Ajouter au Lab"}
+  H.lab.unshift(e);n.value="";x.value="";saveH();renderHead()};
+document.getElementById("backup").onclick=()=>{const blob=new Blob([JSON.stringify({v:1,date:new Date().toISOString(),...H,done})],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`tete-backup-${iso(new Date())}.json`;a.click()};
+document.getElementById("restore").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());
+  if(!confirm("Remplacer ta Tête actuelle par cette sauvegarde ?"))return;
+  H.journal=d.journal||[];H.stoic=d.stoic||{in:[],out:[],gone:0};H.lab=d.lab||[];if(d.done){done=d.done;ls.set("done",done)}saveH();renderHead();alert("Restauré ✓")}catch(err){alert("Fichier invalide")}};
+renderHead();
 
 // --- morning push subscription ---
 const VAPID="BBqBs3mGnaUp7D440oiugYsZbUnwqBVX66JFW1jBrzApsX0GKLPluCz08ptPl-QjeHXasT6BZOIszjuEOdX3mTg";

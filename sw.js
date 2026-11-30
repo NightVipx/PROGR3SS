@@ -1,5 +1,5 @@
 // Offline cache: app shell cached, data always fetched fresh when online (fallback to cache).
-const CACHE = "max-v2";
+const CACHE = "max-v3";
 const SHELL = ["./", "index.html", "manifest.webmanifest", "icons/apple-touch-icon.png", "icons/icon-192.png"];
 
 self.addEventListener("install", e => {

@@ -1,23 +1,383 @@
 {
-  "_info": "Claude edits this file to update Maxime's planning. Types: cours, revision, exam, sport, deep, perso, sommeil. weekday: 1=Mon ... 7=Sun.",
-  "updated": "2026-11-30",
-  "recurring": [],
-  "events": [
-    { "id": "w49-mon-iv", "date": "2026-11-30", "start": "14:30", "end": "16:30", "title": "IV · Taller", "type": "cours" },
-    { "id": "w49-tue-cb", "date": "2026-12-01", "start": "08:00", "end": "13:00", "title": "CB · Práctica", "type": "cours" },
-    { "id": "w49-tue-bmcv", "date": "2026-12-01", "start": "14:30", "end": "16:30", "title": "BMCV · Taller", "type": "cours" },
-    { "id": "w49-wed-efi", "date": "2026-12-02", "start": "17:00", "end": "19:00", "title": "EFI · Seminario", "type": "cours" },
-    { "id": "w49-thu-efip", "date": "2026-12-03", "start": "12:00", "end": "13:30", "title": "EFI · Práctica", "type": "cours" },
-    { "id": "w49-thu-efis", "date": "2026-12-03", "start": "17:00", "end": "19:00", "title": "EFI · Seminario", "type": "cours" },
-    { "id": "w49-fri-iv", "date": "2026-12-04", "start": "09:30", "end": "13:30", "title": "IV · Práctica IV.5", "type": "cours" },
-    { "id": "w49-fri-bmcv", "date": "2026-12-04", "start": "14:30", "end": "16:30", "title": "BMCV · Taller", "type": "cours" },
-    { "id": "ex-anat-prac", "date": "2026-12-09", "start": "09:00", "end": "14:00", "title": "Anatomy practical exam (9–11 Dec)", "type": "exam" },
-    { "id": "ex-anat-prac2", "date": "2026-12-10", "start": "09:00", "end": "14:00", "title": "Anatomy practical exam (9–11 Dec)", "type": "exam" },
-    { "id": "ex-anat-prac3", "date": "2026-12-11", "start": "09:00", "end": "14:00", "title": "Anatomy practical exam (9–11 Dec)", "type": "exam" },
-    { "id": "ex-biostat", "date": "2026-12-14", "start": "09:00", "end": "11:00", "title": "Biostats final", "type": "exam" },
-    { "id": "ex-histo", "date": "2026-12-18", "start": "09:00", "end": "11:00", "title": "Histology final", "type": "exam" },
-    { "id": "ex-anat", "date": "2027-01-08", "start": "09:00", "end": "11:00", "title": "Anatomy 1 & 2 final", "type": "exam" },
-    { "id": "ex-introvet", "date": "2027-01-11", "start": "09:00", "end": "11:00", "title": "Intro Veterinaria final", "type": "exam" },
-    { "id": "ex-cb", "date": "2027-01-15", "start": "09:00", "end": "11:00", "title": "Ciencias Básicas final", "type": "exam" }
-  ]
+ "_info": "Claude edits this file to update Maxime's planning. Types: cours, revision, exam, sport, deep, perso, sommeil. weekday: 1=Mon ... 7=Sun.",
+ "updated": "2026-11-30",
+ "recurring": [],
+ "events": [
+  {
+   "id": "w49-mon-iv",
+   "date": "2026-11-30",
+   "start": "14:30",
+   "end": "16:30",
+   "title": "IV · Taller",
+   "type": "cours"
+  },
+  {
+   "id": "rev-2026-11-30-0",
+   "date": "2026-11-30",
+   "start": "17:00",
+   "end": "20:00",
+   "title": "Anatomy · Axial osteology: C1–C7 compared, then thoracic & lumbar (feuille blanche)",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-11-30-1",
+   "date": "2026-11-30",
+   "start": "20:30",
+   "end": "23:00",
+   "title": "Histology · Intro & methods",
+   "type": "revision"
+  },
+  {
+   "id": "w49-tue-cb",
+   "date": "2026-12-01",
+   "start": "08:00",
+   "end": "13:00",
+   "title": "CB · Práctica",
+   "type": "cours"
+  },
+  {
+   "id": "w49-tue-bmcv",
+   "date": "2026-12-01",
+   "start": "14:30",
+   "end": "16:30",
+   "title": "BMCV · Taller",
+   "type": "cours"
+  },
+  {
+   "id": "rev-2026-12-01-2",
+   "date": "2026-12-01",
+   "start": "17:00",
+   "end": "20:00",
+   "title": "Anatomy · Rest of osteology (ribs, sternum, other pieces)",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-01-3",
+   "date": "2026-12-01",
+   "start": "20:30",
+   "end": "23:00",
+   "title": "Histology · Epithelial lining",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-02-4",
+   "date": "2026-12-02",
+   "start": "09:00",
+   "end": "12:00",
+   "title": "Anatomy · Arthrology",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-02-5",
+   "date": "2026-12-02",
+   "start": "14:00",
+   "end": "16:00",
+   "title": "Histology · Glandular epithelium",
+   "type": "revision"
+  },
+  {
+   "id": "w49-wed-efi",
+   "date": "2026-12-02",
+   "start": "17:00",
+   "end": "19:00",
+   "title": "EFI · Seminario",
+   "type": "cours"
+  },
+  {
+   "id": "rev-2026-12-02-6",
+   "date": "2026-12-02",
+   "start": "20:00",
+   "end": "21:00",
+   "title": "Biostats · Formula sheet",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-03-7",
+   "date": "2026-12-03",
+   "start": "08:30",
+   "end": "11:30",
+   "title": "Anatomy · Myology, part 1",
+   "type": "revision"
+  },
+  {
+   "id": "w49-thu-efip",
+   "date": "2026-12-03",
+   "start": "12:00",
+   "end": "13:30",
+   "title": "EFI · Práctica",
+   "type": "cours"
+  },
+  {
+   "id": "rev-2026-12-03-8",
+   "date": "2026-12-03",
+   "start": "14:00",
+   "end": "16:30",
+   "title": "Histology · Connective tissue",
+   "type": "revision"
+  },
+  {
+   "id": "w49-thu-efis",
+   "date": "2026-12-03",
+   "start": "17:00",
+   "end": "19:00",
+   "title": "EFI · Seminario",
+   "type": "cours"
+  },
+  {
+   "id": "rev-2026-12-04-9",
+   "date": "2026-12-04",
+   "start": "08:00",
+   "end": "09:00",
+   "title": "Biostats · Formula sheet",
+   "type": "revision"
+  },
+  {
+   "id": "w49-fri-iv",
+   "date": "2026-12-04",
+   "start": "09:30",
+   "end": "13:30",
+   "title": "IV · Práctica IV.5",
+   "type": "cours"
+  },
+  {
+   "id": "w49-fri-bmcv",
+   "date": "2026-12-04",
+   "start": "14:30",
+   "end": "16:30",
+   "title": "BMCV · Taller",
+   "type": "cours"
+  },
+  {
+   "id": "rev-2026-12-04-10",
+   "date": "2026-12-04",
+   "start": "17:00",
+   "end": "20:00",
+   "title": "Anatomy · Myology, part 2",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-04-11",
+   "date": "2026-12-04",
+   "start": "20:30",
+   "end": "22:30",
+   "title": "Histology · Next chapter",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-05-12",
+   "date": "2026-12-05",
+   "start": "09:00",
+   "end": "12:00",
+   "title": "Anatomy · ID on specimens & photos, whole program",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-05-13",
+   "date": "2026-12-05",
+   "start": "15:00",
+   "end": "17:30",
+   "title": "Histology · Next chapter",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-06-14",
+   "date": "2026-12-06",
+   "start": "10:00",
+   "end": "12:00",
+   "title": "Anatomy · Feuille blanche on everything (light day)",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-07-15",
+   "date": "2026-12-07",
+   "start": "09:00",
+   "end": "12:00",
+   "title": "Anatomy · Mock exam, then weak spots",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-07-16",
+   "date": "2026-12-07",
+   "start": "15:00",
+   "end": "17:00",
+   "title": "Histology · QCM on chapters seen",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-07-17",
+   "date": "2026-12-07",
+   "start": "17:30",
+   "end": "18:30",
+   "title": "Biostats · Formula sheet",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-08-18",
+   "date": "2026-12-08",
+   "start": "10:00",
+   "end": "13:00",
+   "title": "Anatomy · Last light review — early night",
+   "type": "revision"
+  },
+  {
+   "id": "ex-anat-prac",
+   "date": "2026-12-09",
+   "start": "09:00",
+   "end": "14:00",
+   "title": "Anatomy practical exam",
+   "type": "exam"
+  },
+  {
+   "id": "rev-2026-12-10-19",
+   "date": "2026-12-10",
+   "start": "09:00",
+   "end": "12:00",
+   "title": "Biostats · Units 1 & 2 + Sci. Method L1",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-10-20",
+   "date": "2026-12-10",
+   "start": "15:00",
+   "end": "17:30",
+   "title": "Histology · QCM",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-11-21",
+   "date": "2026-12-11",
+   "start": "09:00",
+   "end": "12:00",
+   "title": "Biostats · Units 3 & 4",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-11-22",
+   "date": "2026-12-11",
+   "start": "15:00",
+   "end": "17:30",
+   "title": "Histology · Next chapter",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-12-23",
+   "date": "2026-12-12",
+   "start": "09:00",
+   "end": "12:00",
+   "title": "Biostats · Unit 5 + Sci. Method L2 + symbol glossary",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-12-24",
+   "date": "2026-12-12",
+   "start": "15:00",
+   "end": "17:00",
+   "title": "Histology · Light review",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-13-25",
+   "date": "2026-12-13",
+   "start": "10:00",
+   "end": "13:00",
+   "title": "Biostats · Mock exam with formula sheet",
+   "type": "revision"
+  },
+  {
+   "id": "ex-biostat",
+   "date": "2026-12-14",
+   "start": "09:00",
+   "end": "11:00",
+   "title": "Biostats final",
+   "type": "exam"
+  },
+  {
+   "id": "rev-2026-12-14-26",
+   "date": "2026-12-14",
+   "start": "17:00",
+   "end": "18:00",
+   "title": "Histology · Light QCM",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-15-27",
+   "date": "2026-12-15",
+   "start": "09:00",
+   "end": "12:00",
+   "title": "Histology · Feuille blanche, 1st half + images",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-15-28",
+   "date": "2026-12-15",
+   "start": "15:00",
+   "end": "17:00",
+   "title": "Histology · QCM on 1st half",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-16-29",
+   "date": "2026-12-16",
+   "start": "09:00",
+   "end": "12:00",
+   "title": "Histology · 2nd half + slide recognition",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-16-30",
+   "date": "2026-12-16",
+   "start": "15:00",
+   "end": "17:00",
+   "title": "Histology · QCM on 2nd half",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-17-31",
+   "date": "2026-12-17",
+   "start": "09:00",
+   "end": "12:00",
+   "title": "Histology · Full QCM, then weak spots",
+   "type": "revision"
+  },
+  {
+   "id": "rev-2026-12-17-32",
+   "date": "2026-12-17",
+   "start": "15:00",
+   "end": "16:00",
+   "title": "Histology · Weak spots — early night",
+   "type": "revision"
+  },
+  {
+   "id": "ex-histo",
+   "date": "2026-12-18",
+   "start": "09:00",
+   "end": "11:00",
+   "title": "Histology final",
+   "type": "exam"
+  },
+  {
+   "id": "ex-anat",
+   "date": "2027-01-08",
+   "start": "09:00",
+   "end": "11:00",
+   "title": "Anatomy 1 & 2 final",
+   "type": "exam"
+  },
+  {
+   "id": "ex-introvet",
+   "date": "2027-01-11",
+   "start": "09:00",
+   "end": "11:00",
+   "title": "Intro Veterinaria final",
+   "type": "exam"
+  },
+  {
+   "id": "ex-cb",
+   "date": "2027-01-15",
+   "start": "09:00",
+   "end": "11:00",
+   "title": "Ciencias Básicas final",
+   "type": "exam"
+  }
+ ]
 }
