@@ -50,11 +50,12 @@ nav button.on{color:var(--ink)}nav button.on span{filter:none;opacity:1}
 .weeknav{display:flex;justify-content:space-between;align-items:center}
 .weeknav button{background:var(--card);border:1px solid var(--line);color:var(--ink);width:36px;height:36px;border-radius:12px;font-size:18px}
 .days{display:flex;flex-direction:column;gap:8px}
-.day{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer}
+.day{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer}
 .day.today{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
 .day .dn{text-align:center}.day .dn b{display:block;font-size:22px;line-height:1}.day .dn small{font-size:11px;color:var(--muted);text-transform:uppercase;font-weight:700;letter-spacing:.06em}
 .bar{position:relative;height:10px;border-radius:5px;background:var(--card2);overflow:hidden}
 .bar i{position:absolute;top:0;bottom:0;border-radius:3px}
+.day>div{min-width:0}.blk>div{min-width:0}
 .day .meta{font-size:12px;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .day .cnt{font:600 12px system-ui;color:var(--muted)}
 .empty{color:var(--muted);font-size:13px}
