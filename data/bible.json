@@ -1,0 +1,123 @@
+{
+  "title": "Bible of Progress",
+  "statements": [
+    "I'm the type of person that always does what he says, no matter how hard it is.",
+    "I'm the type of person that makes financially responsible decisions.",
+    "I'm the type of person that is always in good shape.",
+    "I'm the type of person that does hard things — because that's how life moves forward."
+  ],
+  "chapters": [
+    {
+      "id": "identity", "icon": "🪞", "title": "Identity first",
+      "core": "Don't start with actions. Start with who you are.",
+      "points": [
+        "Everything you think, say and do reflects your identity. Change the identity and the actions follow.",
+        "Your external world (money, body, friends) mirrors your internal world — but it lags behind. Act like the new you long enough and reality catches up.",
+        "The real question: if money, status and approval didn't matter, who would I want to become?",
+        "A fake identity burns out. It has to be authentic, or you won't stick to it."
+      ]
+    },
+    {
+      "id": "beliefs", "icon": "🧱", "title": "Beliefs build the identity",
+      "core": "No belief is good or bad — only empowering or limiting for your goal.",
+      "points": [
+        "Most beliefs were installed by media, parents, society. You can choose new ones.",
+        "Formula: \"I'm the type of person that…\" — write it on paper.",
+        "Two ways to wire a belief into the subconscious: repetition and emotion. Feel it, don't just say it.",
+        "Third way, the one lazy people skip: act in accordance with it. Law of attraction only works with the law of GOYA — Get Off Your Ass.",
+        "Two brothers, same tragedy, opposite lives: the only difference was how they chose to see it."
+      ]
+    },
+    {
+      "id": "ownership", "icon": "🎯", "title": "Internal locus of control",
+      "core": "The reason I'm not where I want to be is me, and me alone.",
+      "points": [
+        "Unsuccessful people explain their life by everything outside them. Successful people take extreme ownership — even when they'd have a valid excuse.",
+        "Bad circumstances are real. Using them as a crutch for life is a choice."
+      ]
+    },
+    {
+      "id": "risk", "icon": "⚖️", "title": "Risk & fear",
+      "core": "The biggest risk is staying average.",
+      "points": [
+        "Active risk = trying and maybe failing. Passive risk = doing nothing and staying the old version of yourself. Passive risk is far bigger.",
+        "Fear is mostly misread: what's real is physical danger or discomfort. Almost everything you call fear is just discomfort.",
+        "Discomfort is the signal of growth — like the last reps on the bench. Extra-ordinary = outside the ordinary."
+      ]
+    },
+    {
+      "id": "dopamine", "icon": "⚡", "title": "Dopamine",
+      "core": "Manage your dopamine like a pro — keep the delta small.",
+      "points": [
+        "Cheap dopamine (scrolling, porn, junk food, gambling) = huge spike, hard crash. It makes real work feel impossibly hard by comparison.",
+        "Real dopamine (exercise, morning sunlight, reading, walks, deep work) = slow, lasting rise.",
+        "Don't do a 30-day monk mode and relapse. Remove the cheap sources one by one, for good."
+      ]
+    },
+    {
+      "id": "habits", "icon": "🔁", "title": "Choose your addictions",
+      "core": "Everyone is addicted to something. Pick yours.",
+      "points": [
+        "Addiction: you start below baseline and need it to feel normal. Habit: it lifts you above baseline.",
+        "Loop = Cue → Ritual → Reward. Build it around deep work and the gym.",
+        "Self-talk after something hard: \"I did it because that's the type of person I am.\" It wires your brain to crave hard things."
+      ]
+    },
+    {
+      "id": "goals", "icon": "📬", "title": "Goals = inputs",
+      "core": "Mailbox strategy: set the goal, let it go, obsess over inputs.",
+      "points": [
+        "Repeating \"I'm going to make X\" tells the world you don't have X. Build beliefs around the process, not the outcome.",
+        "Key question: how many units of input would make it unreasonable for me NOT to reach the goal?"
+      ]
+    },
+    {
+      "id": "xp", "icon": "🎮", "title": "XP farming & stoic sparring",
+      "core": "Wisdom comes from experience, not time. Compress 5 years into 90 days.",
+      "points": [
+        "Stoic sparring: T-chart, outside my control vs inside. Feel the outside stuff, write it, let it go. Act on the inside list.",
+        "Parkinson's law: work expands to the time you give it. Give less time, get more creative — never lower quality.",
+        "More weight AND more reps. No way around volume."
+      ]
+    },
+    {
+      "id": "day", "icon": "🗓️", "title": "Build the day",
+      "core": "A high-performer's day is subtraction, not addition.",
+      "points": [
+        "Order of priority: sleep → deep work → health → everything else.",
+        "Deep work = hard, skill-building work that moves you forward. No phone. Same slot every day.",
+        "Make the environment satisfying so working feels good. The man in love with walking walks farther than the man in love with the destination.",
+        "End the day mentally and physically exhausted — you'll sleep better."
+      ]
+    },
+    {
+      "id": "health", "icon": "💪", "title": "Health is wealth",
+      "core": "Simplicity is king.",
+      "points": [
+        "Gym 5×/week minimum, close to failure, progressive overload — progress is addictive.",
+        "80% whole foods, ~1.6–2 g protein per kg bodyweight.",
+        "Fixed sleep schedule, dark and cold room. Sometimes you sleep for the body, rarely you stay up for the soul.",
+        "One intentionally uncomfortable physical thing per day — it trains the brain to endure.",
+        "Don't wait for perfect conditions. F*** it, we ball."
+      ]
+    },
+    {
+      "id": "emotions", "icon": "🌊", "title": "Emotions & the pit of despair",
+      "core": "Act like a winner long before you see winner results.",
+      "points": [
+        "Inputs improve linearly; results stay flat, then hockey-stick. The flat zone is where everyone quits.",
+        "Feel every emotion fully, then ask: does this serve me? No → let it go. Yes → use it (anger can fuel 4 hours of work).",
+        "Don't grind (breaking down). Build. If you hate the process, you picked the wrong thing or the wrong identity."
+      ]
+    },
+    {
+      "id": "ls", "icon": "🔥", "title": "Taking L's",
+      "core": "An L is just XP.",
+      "points": [
+        "1. Reframe: nothing is good or bad, thinking makes it so.",
+        "2. Feel it, ask if it serves you, move on.",
+        "3. Feel the power: \"That's all? Give me more.\" The strongest warriors are made by being tested."
+      ]
+    }
+  ]
+}

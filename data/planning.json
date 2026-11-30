@@ -1,0 +1,23 @@
+{
+  "_info": "Claude edits this file to update Maxime's planning. Types: cours, revision, exam, sport, deep, perso, sommeil. weekday: 1=Mon ... 7=Sun.",
+  "updated": "2026-11-30",
+  "recurring": [],
+  "events": [
+    { "id": "w49-mon-iv", "date": "2026-11-30", "start": "14:30", "end": "16:30", "title": "IV · Taller", "type": "cours" },
+    { "id": "w49-tue-cb", "date": "2026-12-01", "start": "08:00", "end": "13:00", "title": "CB · Práctica", "type": "cours" },
+    { "id": "w49-tue-bmcv", "date": "2026-12-01", "start": "14:30", "end": "16:30", "title": "BMCV · Taller", "type": "cours" },
+    { "id": "w49-wed-efi", "date": "2026-12-02", "start": "17:00", "end": "19:00", "title": "EFI · Seminario", "type": "cours" },
+    { "id": "w49-thu-efip", "date": "2026-12-03", "start": "12:00", "end": "13:30", "title": "EFI · Práctica", "type": "cours" },
+    { "id": "w49-thu-efis", "date": "2026-12-03", "start": "17:00", "end": "19:00", "title": "EFI · Seminario", "type": "cours" },
+    { "id": "w49-fri-iv", "date": "2026-12-04", "start": "09:30", "end": "13:30", "title": "IV · Práctica IV.5", "type": "cours" },
+    { "id": "w49-fri-bmcv", "date": "2026-12-04", "start": "14:30", "end": "16:30", "title": "BMCV · Taller", "type": "cours" },
+    { "id": "ex-anat-prac", "date": "2026-12-09", "start": "09:00", "end": "14:00", "title": "Anatomy practical exam (9–11 Dec)", "type": "exam" },
+    { "id": "ex-anat-prac2", "date": "2026-12-10", "start": "09:00", "end": "14:00", "title": "Anatomy practical exam (9–11 Dec)", "type": "exam" },
+    { "id": "ex-anat-prac3", "date": "2026-12-11", "start": "09:00", "end": "14:00", "title": "Anatomy practical exam (9–11 Dec)", "type": "exam" },
+    { "id": "ex-biostat", "date": "2026-12-14", "start": "09:00", "end": "11:00", "title": "Biostats final", "type": "exam" },
+    { "id": "ex-histo", "date": "2026-12-18", "start": "09:00", "end": "11:00", "title": "Histology final", "type": "exam" },
+    { "id": "ex-anat", "date": "2027-01-08", "start": "09:00", "end": "11:00", "title": "Anatomy 1 & 2 final", "type": "exam" },
+    { "id": "ex-introvet", "date": "2027-01-11", "start": "09:00", "end": "11:00", "title": "Intro Veterinaria final", "type": "exam" },
+    { "id": "ex-cb", "date": "2027-01-15", "start": "09:00", "end": "11:00", "title": "Ciencias Básicas final", "type": "exam" }
+  ]
+}
