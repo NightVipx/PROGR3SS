@@ -1,6 +1,6 @@
 {
  "_info": "Claude edits this file to update Maxime's planning. Types: cours, revision, exam, sport, deep, perso, sommeil. weekday: 1=Mon ... 7=Sun.",
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "recurring": [],
  "events": [
   {
@@ -10,22 +10,6 @@
    "end": "16:30",
    "title": "IV · Taller",
    "type": "cours"
-  },
-  {
-   "id": "rev-2026-11-30-0",
-   "date": "2026-11-30",
-   "start": "17:00",
-   "end": "20:00",
-   "title": "Anatomy · Axial osteology: C1–C7 compared, then thoracic & lumbar (feuille blanche)",
-   "type": "revision"
-  },
-  {
-   "id": "rev-2026-11-30-1",
-   "date": "2026-11-30",
-   "start": "20:30",
-   "end": "23:00",
-   "title": "Histology · Intro & methods",
-   "type": "revision"
   },
   {
    "id": "w49-tue-cb",
@@ -44,35 +28,19 @@
    "type": "cours"
   },
   {
-   "id": "rev-2026-12-01-2",
-   "date": "2026-12-01",
-   "start": "17:00",
-   "end": "20:00",
-   "title": "Anatomy · Rest of osteology (ribs, sternum, other pieces)",
-   "type": "revision"
-  },
-  {
-   "id": "rev-2026-12-01-3",
-   "date": "2026-12-01",
-   "start": "20:30",
-   "end": "23:00",
-   "title": "Histology · Epithelial lining",
-   "type": "revision"
-  },
-  {
-   "id": "rev-2026-12-02-4",
+   "id": "rev2-2026-12-02-0",
    "date": "2026-12-02",
    "start": "09:00",
    "end": "12:00",
-   "title": "Anatomy · Arthrology",
+   "title": "Anatomy · Axial osteology: C1–C7 compared, then thoracic & lumbar (feuille blanche)",
    "type": "revision"
   },
   {
-   "id": "rev-2026-12-02-5",
+   "id": "rev2-2026-12-02-1",
    "date": "2026-12-02",
    "start": "14:00",
    "end": "16:00",
-   "title": "Histology · Glandular epithelium",
+   "title": "Histology · Intro & methods",
    "type": "revision"
   },
   {
@@ -84,7 +52,7 @@
    "type": "cours"
   },
   {
-   "id": "rev-2026-12-02-6",
+   "id": "rev2-2026-12-02-2",
    "date": "2026-12-02",
    "start": "20:00",
    "end": "21:00",
@@ -92,11 +60,11 @@
    "type": "revision"
   },
   {
-   "id": "rev-2026-12-03-7",
+   "id": "rev2-2026-12-03-3",
    "date": "2026-12-03",
    "start": "08:30",
    "end": "11:30",
-   "title": "Anatomy · Myology, part 1",
+   "title": "Anatomy · Rest of osteology (ribs, sternum, other pieces)",
    "type": "revision"
   },
   {
@@ -108,11 +76,11 @@
    "type": "cours"
   },
   {
-   "id": "rev-2026-12-03-8",
+   "id": "rev2-2026-12-03-4",
    "date": "2026-12-03",
    "start": "14:00",
    "end": "16:30",
-   "title": "Histology · Connective tissue",
+   "title": "Histology · Epithelial lining",
    "type": "revision"
   },
   {
@@ -124,11 +92,11 @@
    "type": "cours"
   },
   {
-   "id": "rev-2026-12-04-9",
+   "id": "rev2-2026-12-04-5",
    "date": "2026-12-04",
    "start": "08:00",
    "end": "09:00",
-   "title": "Biostats · Formula sheet",
+   "title": "Biostats · Unit 1 recap",
    "type": "revision"
   },
   {
@@ -148,72 +116,136 @@
    "type": "cours"
   },
   {
-   "id": "rev-2026-12-04-10",
+   "id": "rev2-2026-12-04-6",
    "date": "2026-12-04",
    "start": "17:00",
    "end": "20:00",
+   "title": "Anatomy · Arthrology",
+   "type": "revision"
+  },
+  {
+   "id": "rev2-2026-12-04-7",
+   "date": "2026-12-04",
+   "start": "20:30",
+   "end": "22:30",
+   "title": "Histology · Glandular epithelium",
+   "type": "revision"
+  },
+  {
+   "id": "rev2-2026-12-05-8",
+   "date": "2026-12-05",
+   "start": "09:00",
+   "end": "12:00",
+   "title": "Anatomy · Myology, part 1",
+   "type": "revision"
+  },
+  {
+   "id": "rev2-2026-12-05-9",
+   "date": "2026-12-05",
+   "start": "15:00",
+   "end": "17:30",
+   "title": "Histology · Connective tissue",
+   "type": "revision"
+  },
+  {
+   "id": "rev2-2026-12-05-10",
+   "date": "2026-12-05",
+   "start": "18:00",
+   "end": "19:00",
+   "title": "Biostats · Unit 2",
+   "type": "revision"
+  },
+  {
+   "id": "rev2-2026-12-06-11",
+   "date": "2026-12-06",
+   "start": "10:00",
+   "end": "13:00",
    "title": "Anatomy · Myology, part 2",
    "type": "revision"
   },
   {
-   "id": "rev-2026-12-04-11",
-   "date": "2026-12-04",
-   "start": "20:30",
-   "end": "22:30",
-   "title": "Histology · Next chapter",
+   "id": "rev2-2026-12-06-12",
+   "date": "2026-12-06",
+   "start": "15:00",
+   "end": "16:00",
+   "title": "Biostats · Unit 3",
    "type": "revision"
   },
   {
-   "id": "rev-2026-12-05-12",
-   "date": "2026-12-05",
+   "id": "rev2-2026-12-07-13",
+   "date": "2026-12-07",
    "start": "09:00",
    "end": "12:00",
    "title": "Anatomy · ID on specimens & photos, whole program",
    "type": "revision"
   },
   {
-   "id": "rev-2026-12-05-13",
-   "date": "2026-12-05",
+   "id": "rev2-2026-12-07-14",
+   "date": "2026-12-07",
    "start": "15:00",
-   "end": "17:30",
+   "end": "17:00",
    "title": "Histology · Next chapter",
    "type": "revision"
   },
   {
-   "id": "rev-2026-12-06-14",
-   "date": "2026-12-06",
-   "start": "10:00",
-   "end": "12:00",
-   "title": "Anatomy · Feuille blanche on everything (light day)",
+   "id": "rev2-2026-12-07-15",
+   "date": "2026-12-07",
+   "start": "17:30",
+   "end": "18:30",
+   "title": "Biostats · Unit 4",
    "type": "revision"
   },
   {
-   "id": "rev-2026-12-07-15",
-   "date": "2026-12-07",
+   "id": "rev2-2026-12-08-16",
+   "date": "2026-12-08",
+   "start": "09:00",
+   "end": "12:00",
+   "title": "Anatomy · Feuille blanche on everything",
+   "type": "revision"
+  },
+  {
+   "id": "rev2-2026-12-08-17",
+   "date": "2026-12-08",
+   "start": "15:00",
+   "end": "17:00",
+   "title": "Histology · Next chapter",
+   "type": "revision"
+  },
+  {
+   "id": "rev2-2026-12-08-18",
+   "date": "2026-12-08",
+   "start": "17:30",
+   "end": "18:30",
+   "title": "Biostats · Unit 5",
+   "type": "revision"
+  },
+  {
+   "id": "rev2-2026-12-09-19",
+   "date": "2026-12-09",
    "start": "09:00",
    "end": "12:00",
    "title": "Anatomy · Mock exam, then weak spots",
    "type": "revision"
   },
   {
-   "id": "rev-2026-12-07-16",
-   "date": "2026-12-07",
+   "id": "rev2-2026-12-09-20",
+   "date": "2026-12-09",
    "start": "15:00",
    "end": "17:00",
    "title": "Histology · QCM on chapters seen",
    "type": "revision"
   },
   {
-   "id": "rev-2026-12-07-17",
-   "date": "2026-12-07",
+   "id": "rev2-2026-12-09-21",
+   "date": "2026-12-09",
    "start": "17:30",
    "end": "18:30",
-   "title": "Biostats · Formula sheet",
+   "title": "Biostats · Sci. Method L1 & L2",
    "type": "revision"
   },
   {
-   "id": "rev-2026-12-08-18",
-   "date": "2026-12-08",
+   "id": "rev2-2026-12-10-22",
+   "date": "2026-12-10",
    "start": "10:00",
    "end": "13:00",
    "title": "Anatomy · Last light review — early night",
@@ -221,54 +253,30 @@
   },
   {
    "id": "ex-anat-prac",
-   "date": "2026-12-09",
+   "date": "2026-12-11",
    "start": "09:00",
    "end": "14:00",
    "title": "Anatomy practical exam",
    "type": "exam"
   },
   {
-   "id": "rev-2026-12-10-19",
-   "date": "2026-12-10",
-   "start": "09:00",
-   "end": "12:00",
-   "title": "Biostats · Units 1 & 2 + Sci. Method L1",
-   "type": "revision"
-  },
-  {
-   "id": "rev-2026-12-10-20",
-   "date": "2026-12-10",
-   "start": "15:00",
-   "end": "17:30",
-   "title": "Histology · QCM",
-   "type": "revision"
-  },
-  {
-   "id": "rev-2026-12-11-21",
+   "id": "rev2-2026-12-11-23",
    "date": "2026-12-11",
-   "start": "09:00",
-   "end": "12:00",
-   "title": "Biostats · Units 3 & 4",
+   "start": "17:00",
+   "end": "18:30",
+   "title": "Biostats · Formula sheet + QCM retry wrong",
    "type": "revision"
   },
   {
-   "id": "rev-2026-12-11-22",
-   "date": "2026-12-11",
-   "start": "15:00",
-   "end": "17:30",
-   "title": "Histology · Next chapter",
-   "type": "revision"
-  },
-  {
-   "id": "rev-2026-12-12-23",
+   "id": "rev2-2026-12-12-24",
    "date": "2026-12-12",
    "start": "09:00",
    "end": "12:00",
-   "title": "Biostats · Unit 5 + Sci. Method L2 + symbol glossary",
+   "title": "Biostats · Exercises Units 1–5",
    "type": "revision"
   },
   {
-   "id": "rev-2026-12-12-24",
+   "id": "rev2-2026-12-12-25",
    "date": "2026-12-12",
    "start": "15:00",
    "end": "17:00",
@@ -276,7 +284,7 @@
    "type": "revision"
   },
   {
-   "id": "rev-2026-12-13-25",
+   "id": "rev2-2026-12-13-26",
    "date": "2026-12-13",
    "start": "10:00",
    "end": "13:00",

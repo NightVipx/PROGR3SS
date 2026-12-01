@@ -107,6 +107,15 @@ nav button.on{color:var(--ink)}nav button.on span{filter:none;opacity:1}
 .item{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:6px;font-size:15px;transition:all .5s}
 .item span{flex:1}.item.out{border-left:3px solid var(--muted)}.item.in{border-left:3px solid var(--sport)}
 .item.bye{opacity:0;transform:translateX(60px) scale(.9)}
+.seg.small{margin:0;padding:2px;flex:none;width:auto}.weeknav .seg.small button{width:auto;height:auto;border:0;background:none;color:var(--muted);font:600 12px system-ui;padding:6px 10px;flex:none;white-space:nowrap;border-radius:9px}.weeknav .seg.small button.on{background:var(--card2);color:var(--ink)}
+.td-in{flex:1;min-width:0;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 12px;font:16px system-ui}
+.td-add{width:44px;height:44px;flex:none;border:0;border-radius:12px;background:var(--accent);color:#fff;font:700 24px system-ui}
+.td{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.td:last-child{border-bottom:0}.td span{flex:1;min-width:0;word-break:break-word}
+.td.ok span{text-decoration:line-through;color:var(--muted)}
+.td small{color:var(--deep);font-size:11px;font-weight:700;margin-left:6px}
+.td .mini{opacity:.6}
+#td-list:not(:empty){margin-top:6px}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:12px;font-size:12px;color:var(--muted)}
 .legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
 </style>
@@ -121,6 +130,13 @@ nav button.on{color:var(--ink)}nav button.on span{filter:none;opacity:1}
     <div class="card stat row" style="justify-content:space-between"><div><div class="k">Say / Do</div><div class="d" style="margin-top:6px">cette semaine</div></div><div class="ring" id="ring" data-v="–"></div></div>
   </div>
   <div class="card quote"><div class="k">Rappel du jour</div><p id="daily"></p></div>
+
+  <div class="weeknav" style="margin-top:22px"><h2 style="margin:0">To-do</h2>
+    <div class="seg small" id="td-seg"><button data-o="0">Aujourd'hui</button><button data-o="1">Demain</button></div></div>
+  <div class="card" style="margin-top:10px;padding:12px">
+    <form id="td-form" class="row"><input id="td-in" class="td-in" placeholder="Ajouter une tâche…" autocomplete="off"><button class="td-add">+</button></form>
+    <div id="td-list"></div>
+  </div>
 
   <div class="weeknav" style="margin-top:22px"><h2 style="margin:0" id="wk-lbl">Semaine</h2>
     <div class="row"><button id="prev">‹</button><button id="next">›</button></div></div>
@@ -285,6 +301,7 @@ function renderStats(){
   // say/do ratio this week, up to now
   const m=monday(0);let tot=0,ok=0;
   for(let i=0;i<7;i++){const d=new Date(m);d.setDate(m.getDate()+i);for(const b of blocksFor(d)){if(b.type==="sommeil"||b.type==="exam")continue;if(new Date(b.date+"T"+b.end)>now&&!done[key(b)])continue;tot++;if(done[key(b)])ok++}}
+  const ts=iso(now),ws=iso(m);for(const[d,L]of Object.entries(typeof todo==="object"?todo:{})){if(d<ws||d>ts)continue;for(const it of L){if(d===ts&&!it.ok)continue;tot++;if(it.ok)ok++}}
   const r=document.getElementById("ring");const p=tot?Math.round(ok/tot*100):null;
   r.style.setProperty("--p",p??0);r.dataset.v=p===null?"–":p+"%";
 }
@@ -331,6 +348,26 @@ function openHash(){
 }
 window.addEventListener("hashchange",openHash);
 
+// --- To-do (local) : {date: [{x, ok}]}, unchecked past items roll over to today ---
+let todo=ls.get("todo",{}),tdOff=new Date().getHours()>=18?1:0;
+function rollover(){const t=iso(new Date());let moved=false;
+  for(const d of Object.keys(todo)){if(d>=t)continue;const keep=[];
+    for(const it of todo[d]){if(it.ok)keep.push(it);else{(todo[t]=todo[t]||[]).push({...it,late:1});moved=true}}
+    todo[d]=keep;if(!keep.length)delete todo[d]}
+  if(moved)ls.set("todo",todo)}
+function tdDate(){const d=new Date();d.setDate(d.getDate()+tdOff);return iso(d)}
+function renderTodo(){
+  document.querySelectorAll("#td-seg button").forEach(b=>b.classList.toggle("on",+b.dataset.o===tdOff));
+  const L=todo[tdDate()]||[];
+  document.getElementById("td-list").innerHTML=L.map((it,i)=>`<label class="td${it.ok?" ok":""}"><input type="checkbox" class="chk" data-i="${i}" ${it.ok?"checked":""} ${tdOff?"disabled":""}><span>${esc(it.x)}${it.late?"<small>reporté</small>":""}</span><button type="button" class="mini" data-rm="${i}">✕</button></label>`).join("");
+  document.querySelectorAll("#td-list .chk").forEach(c=>c.onchange=()=>{L[+c.dataset.i].ok=c.checked;ls.set("todo",todo);renderTodo();renderStats()});
+  document.querySelectorAll("#td-list [data-rm]").forEach(b=>b.onclick=e=>{e.preventDefault();L.splice(+b.dataset.rm,1);if(!L.length)delete todo[tdDate()];ls.set("todo",todo);renderTodo();renderStats()});
+}
+document.querySelectorAll("#td-seg button").forEach(b=>b.onclick=()=>{tdOff=+b.dataset.o;renderTodo()});
+document.getElementById("td-form").onsubmit=e=>{e.preventDefault();const i=document.getElementById("td-in");const x=i.value.trim();if(!x)return;
+  (todo[tdDate()]=todo[tdDate()]||[]).push({x,ok:0});i.value="";ls.set("todo",todo);renderTodo();renderStats()};
+rollover();renderTodo();
+
 // --- Tête (local only) ---
 const H={journal:ls.get("h-journal",[]),stoic:ls.get("h-stoic",{in:[],out:[],gone:0}),lab:ls.get("h-lab",[])};
 const saveH=()=>{ls.set("h-journal",H.journal);ls.set("h-stoic",H.stoic);ls.set("h-lab",H.lab)};
@@ -363,11 +400,11 @@ document.getElementById("l-save").onclick=()=>{const n=document.getElementById("
   const e={n:n.value.trim()||"Sans titre",x:x.value.trim(),t:Date.now()};
   if(editLab!==null){H.lab.splice(editLab,1);editLab=null;document.getElementById("l-save").textContent="Ajouter au Lab"}
   H.lab.unshift(e);n.value="";x.value="";saveH();renderHead()};
-document.getElementById("backup").onclick=()=>{const blob=new Blob([JSON.stringify({v:1,date:new Date().toISOString(),...H,done})],{type:"application/json"});
+document.getElementById("backup").onclick=()=>{const blob=new Blob([JSON.stringify({v:1,date:new Date().toISOString(),...H,done,todo})],{type:"application/json"});
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=`tete-backup-${iso(new Date())}.json`;a.click()};
 document.getElementById("restore").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());
   if(!confirm("Remplacer ta Tête actuelle par cette sauvegarde ?"))return;
-  H.journal=d.journal||[];H.stoic=d.stoic||{in:[],out:[],gone:0};H.lab=d.lab||[];if(d.done){done=d.done;ls.set("done",done)}saveH();renderHead();alert("Restauré ✓")}catch(err){alert("Fichier invalide")}};
+  H.journal=d.journal||[];H.stoic=d.stoic||{in:[],out:[],gone:0};H.lab=d.lab||[];if(d.done){done=d.done;ls.set("done",done)}if(d.todo){todo=d.todo;ls.set("todo",todo);renderTodo()}saveH();renderHead();alert("Restauré ✓")}catch(err){alert("Fichier invalide")}};
 renderHead();
 
 // --- morning push subscription ---
